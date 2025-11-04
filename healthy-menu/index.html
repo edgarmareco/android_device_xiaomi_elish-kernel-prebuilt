@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vital Kitchen – Comidas y Bebidas Saludables</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__overlay"></div>
+    <nav class="hero__nav">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="Vital Kitchen" class="brand__logo" />
+        <span class="brand__name">Vital Kitchen</span>
+      </div>
+      <div class="nav__actions">
+        <button id="themeToggle" class="btn btn--ghost" aria-label="Cambiar tema">🌙</button>
+        <a class="btn btn--primary" href="#menu">Ver Menú</a>
+      </div>
+    </nav>
+    <div class="hero__content">
+      <h1>Planifica tu semana con más de 100 opciones saludables</h1>
+      <p class="lead">
+        Diseñamos desayunos, snacks, jugos, platos fuertes y postres nutritivos que combinan sabor, balance y energía. Explora, filtra, agrega a favoritos y arma tu plan ideal.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#planificador">Crear plan semanal</a>
+        <a class="btn btn--ghost" href="#app">Conoce la app</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="menu" class="section">
+      <div class="section__heading">
+        <h2>Menú Saludable</h2>
+        <p>Filtra por categoría, preferencias nutricionales o ingredientes clave.</p>
+      </div>
+
+      <div class="filters">
+        <div class="filters__group">
+          <label for="search">Buscar</label>
+          <input id="search" type="search" placeholder="Ingrediente o nombre" />
+        </div>
+        <div class="filters__group">
+          <label for="category">Categoría</label>
+          <select id="category">
+            <option value="todos">Todas</option>
+          </select>
+        </div>
+        <div class="filters__group">
+          <label for="nutri">Objetivo nutricional</label>
+          <select id="nutri">
+            <option value="todos">Todos</option>
+            <option value="alto-proteina">Alto en proteína</option>
+            <option value="bajo-calorias">Bajo en calorías</option>
+            <option value="energetico">Energético</option>
+            <option value="rehidratante">Rehidratante</option>
+            <option value="rico-fibra">Rico en fibra</option>
+            <option value="antioxidante">Antioxidante</option>
+          </select>
+        </div>
+        <div class="filters__group">
+          <label class="filters__switch">
+            <input id="onlyFavorites" type="checkbox" />
+            <span>Solo favoritos</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+      <p id="resultsCount" class="results-count"></p>
+    </section>
+
+    <section id="planificador" class="section section--accent">
+      <div class="section__heading">
+        <h2>Planificador Semanal</h2>
+        <p>Arrastra tus comidas favoritas o deja que Vital Kitchen sugiera por ti.</p>
+      </div>
+
+      <div class="planner">
+        <div class="planner__sidebar">
+          <h3>Sugerencias rápidas</h3>
+          <div id="suggestions" class="suggestions"></div>
+          <button id="refreshSuggestions" class="btn btn--ghost">Actualizar sugerencias</button>
+        </div>
+        <div class="planner__grid" role="grid">
+          <div class="planner__day" data-day="Lunes">
+            <h4>Lunes</h4>
+            <div class="planner__slots">
+              <div class="planner__slot" data-slot="Desayuno"></div>
+              <div class="planner__slot" data-slot="Almuerzo"></div>
+              <div class="planner__slot" data-slot="Cena"></div>
+              <div class="planner__slot" data-slot="Snack"></div>
+            </div>
+          </div>
+          <div class="planner__day" data-day="Martes">
+            <h4>Martes</h4>
+            <div class="planner__slots"></div>
+          </div>
+          <div class="planner__day" data-day="Miércoles">
+            <h4>Miércoles</h4>
+            <div class="planner__slots"></div>
+          </div>
+          <div class="planner__day" data-day="Jueves">
+            <h4>Jueves</h4>
+            <div class="planner__slots"></div>
+          </div>
+          <div class="planner__day" data-day="Viernes">
+            <h4>Viernes</h4>
+            <div class="planner__slots"></div>
+          </div>
+          <div class="planner__day" data-day="Sábado">
+            <h4>Sábado</h4>
+            <div class="planner__slots"></div>
+          </div>
+          <div class="planner__day" data-day="Domingo">
+            <h4>Domingo</h4>
+            <div class="planner__slots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="app" class="section">
+      <div class="section__heading">
+        <h2>Experiencia App</h2>
+        <p>Administra tu alimentación desde cualquier dispositivo.</p>
+      </div>
+      <div class="app-showcase">
+        <article class="app-card">
+          <h3>Escucha a tu cuerpo</h3>
+          <p>
+            Personaliza objetivos, recibe recordatorios de hidratación y usa nuestro escáner de nutrientes para entender cada plato a fondo.
+          </p>
+        </article>
+        <article class="app-card">
+          <h3>Lista inteligente de compras</h3>
+          <p>
+            Genera automáticamente tu lista según el plan semanal. Integra con delivery de ingredientes frescos y locales.
+          </p>
+        </article>
+        <article class="app-card">
+          <h3>Seguimiento con métricas reales</h3>
+          <p>
+            Visualiza calorías, macros, estado de ánimo y calidad de sueño para ajustar tus planes con nuestro asistente saludable.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2024 Vital Kitchen · Nutrición consciente para tu día a día.</p>
+    <div class="footer__links">
+      <a href="#menu">Menú</a>
+      <a href="#planificador">Planificador</a>
+      <a href="#app">App</a>
+    </div>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
